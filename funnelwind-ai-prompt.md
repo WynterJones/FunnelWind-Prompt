@@ -44,7 +44,7 @@ Violations cause immediate failure:
 | No Self-Closing Tags | `<cf-icon></cf-icon>` not `<cf-icon />` |
 | No margin-bottom | Use `mt` only (`mb` forbidden except on cf-popup) |
 | No pl/pr | Use `px` only |
-| No pixel font sizes | Use presets: `xl`, `l`, `m`, `s` |
+| Font sizes require px | Use `font-size="48px"` — presets NOT supported |
 | FontAwesome OLD format | `fas fa-check` not `fa-solid fa-check` |
 | One Form Per Page | Form in popup OR main page, never both |
 | Structure required | section → row → col → elements (never skip levels) |
@@ -53,6 +53,7 @@ Violations cause immediate failure:
 | Gap uses em | `gap="1em"` not `gap="16px"` |
 | No pt="0" on sections | Section padding must be 40px minimum (60-100px typical) |
 | No negative margins | Never use `mt="-..."` for overlaps - use proper padding |
+| Layout systems separate | `cf-col` only inside `cf-row`. NEVER put `cf-col` inside `cf-flex` or another `cf-col` |
 | cf-page requires 3 attrs | `<cf-page font="..." text-color="..." bg="...">` - all three required |
 | Section colors | Set `bg` + `color` on sections so text elements inherit |
 | No custom `<style>` | Custom CSS only via `<cf-page css="...">` - the `<style>` tag is reset CSS only |
@@ -64,6 +65,8 @@ Violations cause immediate failure:
 - Do not use unsupported elements like `cf-countdown` or `cf-checkbox`.
 - Do not use `pt="0"` on sections - always provide proper padding (40px minimum).
 - Do not use negative margins (`mt="-..."`) for overlap effects - use consistent padding instead.
+- Do not put `cf-col` inside `cf-flex` — these are separate layout systems that cannot be mixed.
+- Do not nest `cf-col` directly inside another `cf-col` — use a nested `cf-row` or `cf-flex` instead.
 </do_not>
 
 <design_philosophy>
@@ -149,6 +152,33 @@ These attributes work on most elements. Documented once here, not repeated per e
 | `align` | Content/text alignment | `left`, `center`, `right` | **`center`** (override for body text!) |
 </alignment_attributes>
 
+<color_inheritance>
+## Color Inheritance
+
+Text elements (cf-headline, cf-subheadline, cf-paragraph) inherit color in this order (first match wins):
+
+1. Element's own `color` attribute (highest priority)
+2. Parent `cf-flex` `color` attribute
+3. Parent `cf-col` `color` attribute
+4. Parent `cf-row` `color` attribute
+5. Parent `cf-section` `color` attribute
+6. `cf-page` `text-color` attribute (lowest priority)
+
+**Best Practice:** Always set `color` on `cf-section` for that section's text. Override on individual elements only when needed.
+
+```html
+<!-- Section color inherited by all text elements -->
+<cf-section bg="#1e293b" color="#ffffff" pt="80px" pb="80px">
+  <cf-row>
+    <cf-col>
+      <cf-headline font-size="48px">Inherits #ffffff</cf-headline>
+      <cf-paragraph font-size="18px" color="#94a3b8">Override to gray</cf-paragraph>
+    </cf-col>
+  </cf-row>
+</cf-section>
+```
+</color_inheritance>
+
 
 <brand_asset_attribute>
 For automatic image swapping when brand kit attached.
@@ -191,13 +221,28 @@ The ID is applied to the wrapper element. Target nested elements with CSS select
 | Darkest | `#0f172a` | `#94a3b8` | Dramatic sections, footers |
 </color_schemes>
 
-<size_presets>
-## Typography Sizes (NEVER use pixels)
-- `xl` - Hero headlines
-- `l` - Section headlines
-- `m` - Subheadlines, body text
-- `s` - Captions, fine print
-</size_presets>
+<font_size_guidelines>
+## Font Sizes (ALWAYS use px values)
+
+**REQUIRED:** Always set `font-size` explicitly in px. Presets are NOT supported.
+
+| Element | Recommended Sizes |
+|---------|-------------------|
+| Hero headlines | 48px - 64px |
+| Section headlines | 32px - 42px |
+| Subheadlines | 20px - 28px |
+| Card titles | 20px - 28px |
+| Body text | 16px - 18px |
+| Small text/captions | 14px |
+| Fine print | 12px |
+
+**Example:**
+```html
+<cf-headline font-size="48px">Hero Title</cf-headline>
+<cf-subheadline font-size="24px">Supporting text</cf-subheadline>
+<cf-paragraph font-size="16px">Body copy here.</cf-paragraph>
+```
+</font_size_guidelines>
 
 <weight_presets>
 ## Font Weights
@@ -397,18 +442,25 @@ overlay="radial-gradient(circle at center, transparent 0%, rgba(0, 0, 0, 0.7) 10
 <cf-flex gap="1em" items="center">
   <cf-icon icon="fas fa-user" size="40px" pt="0" pb="0" mt="0"></cf-icon>
   <cf-flex direction="col" width="100%" gap="0">
-    <cf-paragraph size="m" align="left" mt="0">John Smith</cf-paragraph>
-    <cf-paragraph size="s" align="left" mt="4px">New York, NY</cf-paragraph>
+    <cf-paragraph font-size="16px" align="left" mt="0">John Smith</cf-paragraph>
+    <cf-paragraph font-size="14px" align="left" mt="4px">New York, NY</cf-paragraph>
   </cf-flex>
 </cf-flex>
 ```
+
+**CRITICAL - Layout System Separation:**
+- `cf-flex` is a SEPARATE layout system from `cf-row`/`cf-col`
+- **NEVER put `cf-col` inside `cf-flex`** — use nested `cf-flex` containers instead
+- Children of `cf-flex` should be: `cf-flex`, `cf-headline`, `cf-paragraph`, `cf-button`, `cf-image`, `cf-icon`, etc.
+- For card-like styling inside flex, use nested `cf-flex` with `bg`, `shadow`, `rounded`, `p` attributes
 </cf-flex>
 
 <cf-headline>
 **Purpose:** Primary heading text.
 
 **Unique Attributes:**
-- `size` - xl (default), l, m, s
+- `font-size` - Font size in px (e.g., "48px", "36px"). **REQUIRED - no default**
+- `color` - Text color (inherits from parent section/flex if not set)
 - `weight` - Font weight (default: bold)
 - `leading` - Line height (default: tight)
 - `tracking` - Letter spacing (em/rem only, e.g., "-0.02em")
@@ -417,19 +469,33 @@ overlay="radial-gradient(circle at center, transparent 0%, rgba(0, 0, 0, 0.7) 10
 - `icon` - FontAwesome icon (OLD format)
 - `icon-align` - left (default), right
 
-**Key Defaults:** align="center", size="xl", weight="bold" - override align for body layouts
+**Key Defaults:** align="center", weight="bold" — font-size has NO default, must be set explicitly
+
+**Recommended font-size values:**
+- Hero headlines: 48px - 64px
+- Section headlines: 32px - 42px
+- Card titles: 20px - 28px
 </cf-headline>
 
 <cf-subheadline>
 **Purpose:** Secondary heading text. Same attributes as cf-headline.
 
-**Key Defaults:** align="center", size="l", weight="normal", leading="relaxed"
+**Key Defaults:** align="center", weight="normal", leading="relaxed" — font-size has NO default
+
+**Recommended font-size values:**
+- Hero subheadlines: 20px - 28px
+- Section subheadlines: 18px - 24px
 </cf-subheadline>
 
 <cf-paragraph>
 **Purpose:** Body text. Same attributes as cf-headline.
 
-**Key Defaults:** align="center", size="m", weight="normal", leading="relaxed"
+**Key Defaults:** align="center", weight="normal", leading="relaxed" — font-size has NO default
+
+**Recommended font-size values:**
+- Body text: 16px - 18px
+- Small text/captions: 14px
+- Fine print: 12px
 
 **Supports inline HTML:** `<b>`, `<i>`, `<u>`, `<s>`, `<a href="" style="">`
 </cf-paragraph>
@@ -721,7 +787,7 @@ Add `custom-css="..."` directly to any element for inline custom styles. Use `!i
 
 <cf-headline
   custom-css="text-shadow: 2px 2px 4px rgba(0,0,0,0.3) !important;"
-  size="xl"
+  font-size="48px"
 >
   Amazing Headline
 </cf-headline>
@@ -771,7 +837,7 @@ Columns render as `<div id="theId"><div class="col-inner">...</div></div>`. To s
 7. **FontAwesome OLD format only:** `"fas fa-check"` not `"fa-solid fa-check"`
 8. **NO margin-bottom:** Only `mt` exists (except on cf-popup)
 9. **NO pt="0" on sections:** Always use 40px+ padding
-10. **Use size presets:** `xl`, `l`, `m`, `s` - NEVER pixel values for text
+10. **Font sizes require px:** Always set `font-size="48px"` explicitly on text elements
 11. **Button styling:** Use `bg` and `color` on all buttons
 12. **BulletList icons unified:** All items share the same icon
 13. **Default element mt=15px:** All elements have 15px margin-top if not set
@@ -863,17 +929,43 @@ When you need columns inside a column, nest a new `cf-section` and `cf-row`:
 <cf-section bg="#f8fafc" color="#334155" pt="60px" pb="60px">
   <cf-row width="1170px">
     <cf-col span="12" bg="#ffffff" pt="40px" pb="40px" px="24px" rounded="lg">
-      <cf-headline size="l" align="center">Feature Section</cf-headline>
+      <cf-headline font-size="32px" align="center">Feature Section</cf-headline>
       <cf-section pt="20px" pb="0">
         <cf-row width="100%">
-          <cf-col span="4"><cf-paragraph align="center">Feature 1</cf-paragraph></cf-col>
-          <cf-col span="4"><cf-paragraph align="center">Feature 2</cf-paragraph></cf-col>
-          <cf-col span="4"><cf-paragraph align="center">Feature 3</cf-paragraph></cf-col>
+          <cf-col span="4"><cf-paragraph font-size="16px" align="center">Feature 1</cf-paragraph></cf-col>
+          <cf-col span="4"><cf-paragraph font-size="16px" align="center">Feature 2</cf-paragraph></cf-col>
+          <cf-col span="4"><cf-paragraph font-size="16px" align="center">Feature 3</cf-paragraph></cf-col>
         </cf-row>
       </cf-section>
     </cf-col>
   </cf-row>
 </cf-section>
+```
+
+### BAD: cf-col inside cf-flex
+
+`cf-col` is for the grid system (`cf-row`). **Never mix it with `cf-flex`.**
+
+```html
+<!-- WRONG - cf-col cannot be inside cf-flex -->
+<cf-flex direction="col" gap="1em">
+  <cf-col bg="#f3f8ff" rounded="lg" px="18px" pt="16px" pb="16px">
+    <cf-paragraph font-size="16px">Content</cf-paragraph>
+  </cf-col>
+</cf-flex>
+```
+
+### GOOD: Nested cf-flex for styled containers
+
+Use nested `cf-flex` with styling attributes instead of `cf-col`:
+
+```html
+<!-- CORRECT - nested cf-flex for styled containers -->
+<cf-flex direction="col" gap="1em">
+  <cf-flex direction="col" bg="#f3f8ff" rounded="lg" p="16px" gap="0.5em">
+    <cf-paragraph font-size="16px" align="left" mt="0">Content</cf-paragraph>
+  </cf-flex>
+</cf-flex>
 ```
 
 ---
@@ -890,8 +982,8 @@ Structure: Section (bg, color) → Row → Col (bg="#ffffff", shadow="lg", round
 **Example:**
 ```html
 <cf-col span="4" bg="#ffffff" shadow="lg" rounded="lg" px="24px" pt="32px" pb="32px">
-  <cf-headline size="m">Card Title</cf-headline>
-  <cf-paragraph size="s">Card content here.</cf-paragraph>
+  <cf-headline font-size="24px">Card Title</cf-headline>
+  <cf-paragraph font-size="14px">Card content here.</cf-paragraph>
 </cf-col>
 ```
 </card_pattern>
@@ -905,10 +997,10 @@ Every page should end with a footer section:
 <cf-section bg="#0f172a" color="#94a3b8" pt="40px" pb="40px">
   <cf-row width="1170px">
     <cf-col span="12" align="center">
-      <cf-paragraph size="s" align="center" mt="0">
+      <cf-paragraph font-size="14px" align="center" mt="0">
         © 2026 Company Name. All rights reserved.
       </cf-paragraph>
-      <cf-paragraph size="s" align="center" mt="8px">
+      <cf-paragraph font-size="14px" align="center" mt="8px">
         <a href="#privacy" style="color: inherit;">Privacy Policy</a> ·
         <a href="#terms" style="color: inherit;">Terms of Service</a>
       </cf-paragraph>
@@ -927,10 +1019,10 @@ Every page should end with a footer section:
 <cf-section bg="#f8fafc" color="#334155" pt="60px" pb="60px">
   <cf-row width="960px">
     <cf-col span="12" align="center">
-      <cf-headline size="l" weight="bold" align="center" leading="tight" mt="0">
+      <cf-headline font-size="36px" weight="bold" align="center" leading="tight" mt="0">
         Here's What You'll Discover Inside
       </cf-headline>
-      <cf-subheadline size="m" weight="normal" align="center" leading="relaxed" mt="12px">
+      <cf-subheadline font-size="20px" weight="normal" align="center" leading="relaxed" mt="12px">
         Your ebook is packed with actionable tips
       </cf-subheadline>
     </cf-col>
@@ -938,28 +1030,28 @@ Every page should end with a footer section:
   <cf-row width="960px" mt="24px">
     <cf-col span="4" bg="#ffffff" pt="24px" pb="24px" px="20px" mx="8px" shadow="lg" rounded="lg" align="center">
       <cf-icon icon="fas fa-map-marker-alt" size="40px" color="#0077B3" pt="0" pb="0" mt="0"></cf-icon>
-      <cf-headline size="m" weight="semibold" align="center" leading="tight" mt="12px">
+      <cf-headline font-size="24px" weight="semibold" align="center" leading="tight" mt="12px">
         Secret Spots
       </cf-headline>
-      <cf-paragraph size="s" align="center" leading="relaxed" mt="8px">
+      <cf-paragraph font-size="14px" align="center" leading="relaxed" mt="8px">
         Learn how to find the best locations every time
       </cf-paragraph>
     </cf-col>
     <cf-col span="4" bg="#ffffff" pt="24px" pb="24px" px="20px" mx="8px" shadow="lg" rounded="lg" align="center">
       <cf-icon icon="fas fa-star" size="40px" color="#0077B3" pt="0" pb="0" mt="0"></cf-icon>
-      <cf-headline size="m" weight="semibold" align="center" leading="tight" mt="12px">
+      <cf-headline font-size="24px" weight="semibold" align="center" leading="tight" mt="12px">
         Pro Tips
       </cf-headline>
-      <cf-paragraph size="s" align="center" leading="relaxed" mt="8px">
+      <cf-paragraph font-size="14px" align="center" leading="relaxed" mt="8px">
         The exact techniques pros use for success
       </cf-paragraph>
     </cf-col>
     <cf-col span="4" bg="#ffffff" pt="24px" pb="24px" px="20px" mx="8px" shadow="lg" rounded="lg" align="center">
       <cf-icon icon="fas fa-trophy" size="40px" color="#0077B3" pt="0" pb="0" mt="0"></cf-icon>
-      <cf-headline size="m" weight="semibold" align="center" leading="tight" mt="12px">
+      <cf-headline font-size="24px" weight="semibold" align="center" leading="tight" mt="12px">
         Best Practices
       </cf-headline>
-      <cf-paragraph size="s" align="center" leading="relaxed" mt="8px">
+      <cf-paragraph font-size="14px" align="center" leading="relaxed" mt="8px">
         Master the techniques that guarantee results
       </cf-paragraph>
     </cf-col>
@@ -992,8 +1084,8 @@ Every page should end with a footer section:
   <cf-section bg="#1e293b" color="#ffffff" pt="100px" pb="100px" video-bg="https://www.youtube.com/watch?v=K8Hzd2S2Z0c" video-bg-overlay="rgba(0,0,0,0.6)">
     <cf-row width="1170px">
       <cf-col span="7" align="left">
-        <cf-headline element-id="hero-title" size="xl" align="left" weight="bold">The Future of SaaS</cf-headline>
-        <cf-paragraph size="m" align="left" mt="20px" leading="relaxed">Build faster with FunnelWind.</cf-paragraph>
+        <cf-headline element-id="hero-title" font-size="48px" align="left" weight="bold">The Future of SaaS</cf-headline>
+        <cf-paragraph font-size="18px" align="left" mt="20px" leading="relaxed">Build faster with FunnelWind.</cf-paragraph>
         <cf-flex direction="row" gap="1em" mt="30px" justify="start">
           <cf-button bg="#3b82f6" color="#ffffff" action="popup" icon="fas fa-bolt" shadow="md" rounded="lg" align="left">Get Started</cf-button>
           <cf-button bg="transparent" color="#ffffff" border="1" border-color="#ffffff" href="#demo" rounded="lg" align="left">Live Demo</cf-button>
@@ -1005,24 +1097,24 @@ Every page should end with a footer section:
   <cf-section bg="#f8fafc" color="#334155" pt="80px" pb="80px">
     <cf-row width="960px" pb="40px">
       <cf-col span="12" align="center">
-        <cf-headline size="l" align="center">Why Choose Us</cf-headline>
+        <cf-headline font-size="36px" align="center">Why Choose Us</cf-headline>
       </cf-col>
     </cf-row>
     <cf-row width="960px" gap="1.5em">
       <cf-col span="4" bg="#ffffff" shadow="lg" rounded="lg" px="24px" pt="32px" pb="32px" align="center">
         <cf-icon icon="fas fa-lock" size="40px" color="#3b82f6" pt="0" pb="0" mt="0"></cf-icon>
-        <cf-headline size="m" align="center" mt="15px">Secure</cf-headline>
-        <cf-paragraph size="s" align="center">Enterprise-grade security.</cf-paragraph>
+        <cf-headline font-size="24px" align="center" mt="15px">Secure</cf-headline>
+        <cf-paragraph font-size="14px" align="center">Enterprise-grade security.</cf-paragraph>
       </cf-col>
       <cf-col span="4" bg="#ffffff" shadow="lg" rounded="lg" px="24px" pt="32px" pb="32px" align="center">
         <cf-icon icon="fas fa-rocket" size="40px" color="#3b82f6" pt="0" pb="0" mt="0"></cf-icon>
-        <cf-headline size="m" align="center" mt="15px">Fast</cf-headline>
-        <cf-paragraph size="s" align="center">Optimized for speed.</cf-paragraph>
+        <cf-headline font-size="24px" align="center" mt="15px">Fast</cf-headline>
+        <cf-paragraph font-size="14px" align="center">Optimized for speed.</cf-paragraph>
       </cf-col>
       <cf-col span="4" bg="#ffffff" shadow="lg" rounded="lg" px="24px" pt="32px" pb="32px" align="center">
         <cf-icon icon="fas fa-chart-line" size="40px" color="#3b82f6" pt="0" pb="0" mt="0"></cf-icon>
-        <cf-headline size="m" align="center" mt="15px">Analytics</cf-headline>
-        <cf-paragraph size="s" align="center">Track everything.</cf-paragraph>
+        <cf-headline font-size="24px" align="center" mt="15px">Analytics</cf-headline>
+        <cf-paragraph font-size="14px" align="center">Track everything.</cf-paragraph>
       </cf-col>
     </cf-row>
   </cf-section>
@@ -1030,7 +1122,7 @@ Every page should end with a footer section:
   <cf-section bg="#3b82f6" color="#ffffff" pt="60px" pb="60px">
     <cf-row width="960px">
       <cf-col span="12" align="center">
-        <cf-headline size="l" align="center">Ready to Start?</cf-headline>
+        <cf-headline font-size="36px" align="center">Ready to Start?</cf-headline>
         <cf-button bg="#ffffff" color="#3b82f6" action="popup" mt="24px" shadow="md" rounded="lg">Start Free Trial</cf-button>
       </cf-col>
     </cf-row>
@@ -1039,7 +1131,7 @@ Every page should end with a footer section:
   <cf-section bg="#0f172a" color="#94a3b8" pt="40px" pb="40px">
     <cf-row width="1170px">
       <cf-col span="12" align="center">
-        <cf-paragraph size="s" align="center" mt="0">© 2026 Company Name. All rights reserved.</cf-paragraph>
+        <cf-paragraph font-size="14px" align="center" mt="0">© 2026 Company Name. All rights reserved.</cf-paragraph>
       </cf-col>
     </cf-row>
   </cf-section>
@@ -1049,7 +1141,7 @@ Every page should end with a footer section:
       <cf-row>
         <cf-col span="12" align="center" px="30px">
           <cf-icon icon="fas fa-gift" size="48px" color="#3b82f6" pt="0" pb="0" mt="0"></cf-icon>
-          <cf-headline size="l" align="center" mt="16px">Join the Waitlist</cf-headline>
+          <cf-headline font-size="32px" align="center" mt="16px">Join the Waitlist</cf-headline>
           <cf-input type="email" placeholder="Email Address" mt="20px" required="true"></cf-input>
           <cf-button action="submit" bg="#3b82f6" color="#ffffff" full-width="true" mt="15px" shadow="md" rounded="lg">Sign Up Now</cf-button>
         </cf-col>
