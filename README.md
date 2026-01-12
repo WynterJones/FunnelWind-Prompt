@@ -4,7 +4,9 @@ A comprehensive prompt specification for AI models to generate high-converting l
 
 ## What is FunnelWind?
 
-FunnelWind is a custom HTML-based markup language designed for creating landing pages that are compatible with ClickFunnels. It provides a simple, declarative syntax for building responsive, conversion-optimized pages without writing traditional CSS or JavaScript.
+FunnelWind is a custom HTML-based markup language designed for creating landing pages that are compatible* with ClickFunnels. It provides a simple, declarative syntax for building responsive, conversion-optimized pages without writing traditional CSS or JavaScript.
+
+* Requires BarnumPT or tool that supports it.
 
 ## Purpose
 
@@ -48,6 +50,6 @@ For complete FunnelWind documentation including interactive examples and tutoria
 - **Popup modals** - Built-in popup system with form support
 - **Animations** - Entrance and continuous animation support
 
-## License
+## Contribute
 
-Proprietary - BarnumPT
+Spot an issue? Open an issue!
