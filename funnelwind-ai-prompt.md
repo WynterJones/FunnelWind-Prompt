@@ -22,7 +22,7 @@ FunnelWind markup requires the renderer script to display. **Always include the 
   </style>
 </head>
 <body>
-  <cf-page font="Inter" bg="#ffffff" text-color="#000000">
+  <cf-page font="Inter" text-color="#000000" bg="#ffffff">
     <!-- page content - custom CSS goes in cf-page css="..." attribute -->
   </cf-page>
 </body>
@@ -30,7 +30,7 @@ FunnelWind markup requires the renderer script to display. **Always include the 
 ```
 
 **CRITICAL:**
-- Always set `font`, `text-color`, and `bg` on `<cf-page>` (e.g., `font="Poppins" color="#1e293b" bg="#ffffff"`)
+- Always set `font`, `text-color`, and `bg` on `<cf-page>` (e.g., `font="Poppins" text-color="#1e293b" bg="#ffffff"`)
 - The `<style>` tag is ONLY for reset CSS - never add custom styles there
 - Custom CSS goes in `<cf-page css="...">` attribute
 </renderer_requirement>
@@ -179,8 +179,20 @@ The ID is applied to the wrapper element. Target nested elements with CSS select
 
 # PRESET VALUES
 
+<color_schemes>
+## Common Color Schemes
+
+| Theme | bg | color | Use For |
+|-------|-----|-------|---------|
+| Light | `#ffffff` | `#334155` | Main content areas, forms |
+| Light Gray | `#f8fafc` | `#334155` | Alternating sections, subtle contrast |
+| Accent | `#3b82f6` | `#ffffff` | CTA sections, highlights |
+| Dark | `#1e293b` | `#ffffff` | Hero sections, contrast areas |
+| Darkest | `#0f172a` | `#94a3b8` | Dramatic sections, footers |
+</color_schemes>
+
 <size_presets>
-Typography sizes (NEVER use pixels):
+## Typography Sizes (NEVER use pixels)
 - `xl` - Hero headlines
 - `l` - Section headlines
 - `m` - Subheadlines, body text
@@ -188,16 +200,46 @@ Typography sizes (NEVER use pixels):
 </size_presets>
 
 <weight_presets>
+## Font Weights
 `thin`(100) | `light`(300) | `normal`(400) | `medium`(500) | `semibold`(600) | `bold`(700) | `extrabold`(800) | `black`(900)
 </weight_presets>
 
 <leading_presets>
-Line height: `none`(100%) | `tight`(110%) | `snug`(120%) | `normal`(140%) | `relaxed`(160%) | `loose`(180%)
+## Line Heights
+`none`(100%) | `tight`(110%) | `snug`(120%) | `normal`(140%) | `relaxed`(160%) | `loose`(180%)
 </leading_presets>
 
 <width_presets>
-Row widths: `800px` (narrow) | `960px` (medium) | `1170px` (wide/default) | `1400px` (extra)
+## Row Widths
+`800px` (narrow) | `960px` (medium) | `1170px` (wide/default) | `1400px` (extra)
 </width_presets>
+
+<shadow_presets>
+## Shadow Presets
+
+| Preset | CSS Value |
+|--------|-----------|
+| `sm` | 0 1px 2px rgba(0,0,0,0.05) |
+| `md` | 0 4px 6px rgba(0,0,0,0.1) |
+| `lg` | 0 10px 15px rgba(0,0,0,0.1) |
+| `xl` | 0 20px 25px rgba(0,0,0,0.1) |
+| `2xl` | 0 25px 50px rgba(0,0,0,0.25) |
+</shadow_presets>
+
+<rounded_presets>
+## Border Radius Presets
+
+| Preset | CSS Value |
+|--------|-----------|
+| `sm` | 4px |
+| `default` | 8px |
+| `md` | 12px |
+| `lg` | 16px |
+| `xl` | 20px |
+| `2xl` | 24px |
+| `3xl` | 32px |
+| `full` | 9999px |
+</rounded_presets>
 
 ---
 
@@ -238,7 +280,7 @@ Each element lists: purpose, unique attributes, key defaults to override, specia
 
 **REQUIRED ATTRIBUTES - Always set these three:**
 - `font` - Page font family (e.g., "Poppins", "Inter", "Syne"). Google Fonts auto-load.
-- `color` - Default text color (e.g., "#1e293b", "#ffffff"). All text elements inherit this.
+- `text-color` - Default text color (e.g., "#1e293b", "#ffffff"). All text elements inherit this.
 - `bg` - Page background color (e.g., "#ffffff", "#0a0e17")
 
 **Optional Attributes:**
@@ -246,11 +288,11 @@ Each element lists: purpose, unique attributes, key defaults to override, specia
 - `css` - Custom CSS string (see Custom CSS section)
 
 **Inheritance:**
-All child headlines, subheadlines, paragraphs, and list items inherit `font` and `color` from cf-page unless they explicitly set their own. No @import needed for fonts.
+All child headlines, subheadlines, paragraphs, and list items inherit `font` and `text-color` from cf-page unless they explicitly set their own. No @import needed for fonts.
 
 **Example:**
 ```html
-<cf-page font="Poppins" color="#1e293b" bg="#ffffff">
+<cf-page font="Poppins" text-color="#1e293b" bg="#ffffff">
   <!-- All text elements inherit Poppins font and #1e293b color -->
 </cf-page>
 ```
@@ -263,6 +305,10 @@ All child headlines, subheadlines, paragraphs, and list items inherit `font` and
 - `bg` - Background color (hex). Child elements inherit `color` via CSS.
 - `color` - Text color (hex). Inherited by child headlines, paragraphs, etc.
 - `container` - Width constraint: `full` (default), `wide`, `small`
+- `bg-image` - Background image URL
+- `overlay` - Overlay color (rgba) or gradient for effects over bg-image
+- `gradient` - CSS gradient for background
+- `show` - Visibility control: `desktop` (hide on mobile), `mobile` (hide on desktop)
 - `video-bg` - YouTube URL for video background
 - `video-bg-overlay` - Overlay for video (rgba)
 - `video-bg-hide-mobile` - Hide video on mobile (default: true)
@@ -282,6 +328,29 @@ All child headlines, subheadlines, paragraphs, and list items inherit `font` and
 - Forest/Woods: `https://www.youtube.com/watch?v=RzVvThhjAKw`
 - Forest Stream: `https://www.youtube.com/watch?v=xNN7iTA57jM`
 - Landscapes: `https://www.youtube.com/watch?v=lIU4vtkLnDc`
+
+**Overlay Examples (for bg-image):**
+
+Solid overlays (most common for readability):
+```html
+overlay="rgba(15, 23, 42, 0.8)"
+overlay="rgba(0, 0, 0, 0.6)"
+```
+
+Gradient overlays (for dramatic effects):
+```html
+<!-- Top-to-bottom fade: solid dark at top, transparent at bottom -->
+overlay="linear-gradient(to bottom, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.3) 50%, transparent 100%)"
+
+<!-- Bottom-to-top fade: content area dark, image visible at top -->
+overlay="linear-gradient(to top, rgba(15, 23, 42, 0.95) 0%, rgba(15, 23, 42, 0.6) 40%, transparent 100%)"
+
+<!-- Diagonal gradient overlay -->
+overlay="linear-gradient(135deg, rgba(99, 102, 241, 0.8) 0%, rgba(168, 85, 247, 0.6) 100%)"
+
+<!-- Center spotlight effect -->
+overlay="radial-gradient(circle at center, transparent 0%, rgba(0, 0, 0, 0.7) 100%)"
+```
 </cf-section>
 
 <cf-row>
@@ -290,6 +359,9 @@ All child headlines, subheadlines, paragraphs, and list items inherit `font` and
 **Unique Attributes:**
 - `width` - Max width: 800px, 960px, **1170px** (default), 1400px
 - `gap` - Gap between columns (em units)
+- `bg` - Background color
+- `shadow` - Shadow preset: `sm`, `md`, `lg`, `xl`, `2xl`
+- `rounded` - Border radius preset
 
 **Key Defaults:** width="1170px" - adjust for content density
 </cf-row>
@@ -315,6 +387,10 @@ All child headlines, subheadlines, paragraphs, and list items inherit `font` and
 - `items` - `start`, `center` (default), `end`, `stretch`, `baseline`
 - `wrap` - Enable wrapping: `true`
 - `width`, `height` - Container dimensions
+- `p` - Padding all sides
+- `bg` - Background color
+- `shadow` - Shadow preset: `sm`, `md`, `lg`, `xl`, `2xl`
+- `rounded` - Border radius preset
 
 **Width Tip:** For icon + text layouts, inner flex should use `width="100%"` to fill space:
 ```html
@@ -372,10 +448,19 @@ All child headlines, subheadlines, paragraphs, and list items inherit `font` and
 - `full-width` - 100% width: true
 - `subtext` - Small text below button
 - `subtext-color` - Subtext color
+- `px` - Horizontal padding (default: 32px)
+- `py` - Vertical padding (default: 16px)
 - `border` - Border width
 - `border-color` - Border color
 
 **Key Defaults:** action="link", align="center", bg="#3b82f6", color="#ffffff"
+
+**Button Actions:**
+| Action | Behavior |
+|--------|----------|
+| `link` | Navigate to URL (default) |
+| `popup` | Open popup modal |
+| `submit` | Submit form |
 
 **Button Styles:**
 ```html
@@ -399,7 +484,9 @@ All child headlines, subheadlines, paragraphs, and list items inherit `font` and
 - `alt` - Alt text
 - `width` - Width (default: 100%)
 - `height` - Height (default: auto)
-- `object-fit` - cover, contain, fill
+- `object-fit` - `cover` (fill area, crop), `contain` (fit inside), `fill` (stretch)
+- `rounded` - Border radius preset
+- `shadow` - Shadow preset
 
 **Key Defaults:** align="center"
 
@@ -454,13 +541,34 @@ DO NOT PUT ICON INSIDE OF ANOTHER ELEMENT (they are standalone)
 <cf-input>
 **Purpose:** Form input field. **placeholder is REQUIRED (becomes floating label).**
 
+**CRITICAL: type="text" is NOT valid.** Use one of the semantic types below.
+
 **Unique Attributes:**
-- `type` - email (default), name, first_name, last_name, phone_number, custom_type, shipping_address, shipping_city, shipping_zip, shipping_state, shipping_country
+- `type` - **REQUIRED** - Must be one of these values (NO `text` type):
+  - `email` - Email address input (default)
+  - `name` - Full name input
+  - `first_name` - First name input
+  - `last_name` - Last name input
+  - `phone_number` - Phone number input
+  - `shipping_address` - Street address input
+  - `shipping_city` - City input
+  - `shipping_state` - State/province input
+  - `shipping_zip` - ZIP/postal code input
+  - `shipping_country` - Country input
+  - `custom_type` - Custom field (requires `name` attribute)
 - `placeholder` - **REQUIRED** - Label text
 - `name` - Field name (required for custom_type)
 - `required` - true
 - `width` - Width percentage (number only, e.g., "80")
 - `font-size` - Font size (default: 16px)
+
+**Examples:**
+```html
+<cf-input type="email" placeholder="Email Address" required="true"></cf-input>
+<cf-input type="first_name" placeholder="First Name"></cf-input>
+<cf-input type="phone_number" placeholder="Phone Number"></cf-input>
+<cf-input type="custom_type" name="company" placeholder="Company Name"></cf-input>
+```
 </cf-input>
 
 <cf-textarea>
@@ -580,11 +688,11 @@ Apply to: cf-row, cf-headline, cf-subheadline, cf-paragraph, cf-icon, cf-button,
 
 For effects beyond standard attributes (hover, animations, pseudo-elements, responsive).
 
-**CRITICAL: No `<style>` tags for custom CSS.** The only `<style>` allowed is the reset CSS in the HTML template (box-sizing, margin: 0). All custom CSS must use the `css` attribute on `<cf-page>`.
+**CRITICAL: No `<style>` tags for custom CSS.** The only `<style>` allowed is the reset CSS in the HTML template (box-sizing, margin: 0). All custom CSS must use the `css` attribute on `<cf-page>` or `custom-css` on elements.
 
-### Page-level CSS (ONLY method)
+### Method 1: Page-level CSS
 
-Add `css="..."` attribute to `<cf-page>` for all custom styles. Use `element-id` on elements to target them.
+Add `css="..."` attribute to `<cf-page>` for global styles. Use `element-id` on elements to target them.
 
 ```html
 <cf-page
@@ -593,20 +701,56 @@ Add `css="..."` attribute to `<cf-page>` for all custom styles. Use `element-id`
   css="#hero { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); } #hero:hover { transform: scale(1.02); } #main-title h1 { text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }"
 >
   <cf-section element-id="hero" bg="#667eea" color="#ffffff" pt="100px" pb="100px">
-    <cf-row width="1170px">
-      <cf-col span="12" align="center">
-        <cf-headline element-id="main-title" size="xl" align="center">Amazing Headline</cf-headline>
-      </cf-col>
-    </cf-row>
+    ...
   </cf-section>
 </cf-page>
 ```
 
+### Method 2: Element-level CSS
+
+Add `custom-css="..."` directly to any element for inline custom styles. Use `!important` to override attribute styles.
+
+```html
+<cf-section
+  element-id="hero"
+  custom-css="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;"
+  bg="#667eea" color="#ffffff" pt="100px" pb="100px"
+>
+  ...
+</cf-section>
+
+<cf-headline
+  custom-css="text-shadow: 2px 2px 4px rgba(0,0,0,0.3) !important;"
+  size="xl"
+>
+  Amazing Headline
+</cf-headline>
+```
+
+### Element IDs and Targeting
+
+Add `element-id="name"` to any element for CSS targeting:
+
+**CRITICAL - Column Structure:**
+Columns render as `<div id="theId"><div class="col-inner">...</div></div>`. To style column content, you MUST target the inner div:
+
+```css
+/* WRONG - won't work */
+#my-card { padding: 20px; }
+
+/* CORRECT - target .col-inner */
+#my-card .col-inner { padding: 20px; }
+```
+
+**Other Element Targeting:**
+- `#my-section` - targets section wrapper
+- `#my-headline h1` - targets h1 inside headline
+- `#my-button a` - targets anchor inside button
+- `#my-image img` - targets img inside image element
+
 **Rules:**
-- All custom CSS goes in `<cf-page css="...">`
-- Use `element-id="name"` on elements, target with `#name` in CSS
-- **Columns:** Use `#column-id .col-inner { }` to target column content
-- Target nested elements: `#my-button a { }`, `#my-headline h1 { }`
+- ID selectors only (`#name`). Class selectors NOT supported.
+- Use `!important` in custom-css to override inline attribute styles
 - **NO `<style>` tags** for custom CSS (only the reset CSS in template is allowed)
 
 **When to Use:** Hover effects, transitions, animated backgrounds, responsive breakpoints, pseudo-elements (::before, ::after), advanced transforms, text shadows
@@ -620,7 +764,7 @@ Add `css="..."` attribute to `<cf-page>` for all custom styles. Use `element-id`
 
 1. **NO SELF-CLOSING TAGS:** Use `<cf-icon></cf-icon>` NOT `<cf-icon />`
 2. **Always use the structure:** `cf-page → cf-section → cf-row → cf-col → elements`
-3. **cf-page requires 3 attributes:** `<cf-page font="Poppins" color="#1e293b" bg="#ffffff">` - all text inherits font and color
+3. **cf-page requires 3 attributes:** `<cf-page font="Poppins" text-color="#1e293b" bg="#ffffff">` - all text inherits font and color
 4. **Section colors:** Always set `bg` and `color` on sections so text elements inherit
 5. **No uncolored elements:** Set color via cf-page/section inheritance OR per-element `color` attribute
 6. **Spacing values need units:** `pt="80px"` not `pt="80"`
@@ -844,7 +988,7 @@ Every page should end with a footer section:
   </style>
 </head>
 <body>
-<cf-page bg="#ffffff" text-color font="Syne">
+<cf-page bg="#ffffff" text-color="#334155" font="Syne">
   <cf-section bg="#1e293b" color="#ffffff" pt="100px" pb="100px" video-bg="https://www.youtube.com/watch?v=K8Hzd2S2Z0c" video-bg-overlay="rgba(0,0,0,0.6)">
     <cf-row width="1170px">
       <cf-col span="7" align="left">
