@@ -48,7 +48,7 @@ Violations cause immediate failure:
 | FontAwesome OLD format | `fas fa-check` not `fa-solid fa-check` |
 | One Form Per Page | Form in popup OR main page, never both |
 | Structure required | section → row → col → elements (never skip levels) |
-| Row spans must total 12 | Only one `span="12"` per row or split into smaller spans |
+| Row spans must total ≤ 12 | Column spans in a row MUST add up to 12 or less. **ONE span="12" column per row MAX.** To stack full-width elements, use SEPARATE rows. |
 | Units required | `pt="80px"` not `pt="80"` |
 | Gap uses em | `gap="1em"` not `gap="16px"` |
 | No pt="0" on sections | Section padding must be 40px minimum (60-100px typical) |
@@ -61,7 +61,7 @@ Violations cause immediate failure:
 
 <do_not>
 - Do not place `cf-row` directly inside `cf-page` (rows must be inside `cf-section`).
-- Do not use multiple `cf-col span="12"` in the same row.
+- Do not use multiple `cf-col span="12"` in the same row. Each full-width element needs its OWN row.
 - Do not use unsupported elements like `cf-countdown` or `cf-checkbox`.
 - Do not use `pt="0"` on sections - always provide proper padding (40px minimum).
 - Do not use negative margins (`mt="-..."`) for overlap effects - use consistent padding instead.
@@ -302,6 +302,7 @@ cf-page
 
 - Never place elements directly in section or row
 - Max 6 columns per row
+- **Column spans in a row MUST total ≤ 12.** Only ONE span="12" col per row. To stack full-width elements, use one column with multiple elements OR separate rows.
 - Span values: 1-12 (default 12). Common: 12, 6+6, 4+4+4, 8+4, 3+3+3+3
 </page_structure>
 
@@ -851,6 +852,7 @@ Columns render as `<div id="theId"><div class="col-inner">...</div></div>`. To s
 21. **Popup at end of page:** Place cf-popup before closing cf-page tag
 22. **Always include a footer:** Every page should end with a footer section
 23. **Custom CSS via cf-page only:** Use `<cf-page css="...">` - no `<style>` tags for custom styles
+24. **ONE span=12 per row:** Never put multiple span="12" columns in the same row — stack elements in one column or use separate rows
 
 ---
 
@@ -941,6 +943,65 @@ When you need columns inside a column, nest a new `cf-section` and `cf-row`:
   </cf-row>
 </cf-section>
 ```
+
+### BAD: Multiple span="12" columns in one row
+
+ClickFunnels renders all columns SIDE-BY-SIDE in a row. Multiple full-width columns in one row creates broken horizontal layout.
+
+```html
+<!-- WRONG - all elements display horizontally instead of stacking -->
+<cf-section bg="#ffffff" color="#1e293b" pt="80px" pb="80px">
+  <cf-row width="800px">
+    <cf-col span="12" align="center">
+      <cf-headline font-size="46px">Headline</cf-headline>
+    </cf-col>
+    <cf-col span="12" align="center">
+      <cf-subheadline font-size="20px">Subheadline</cf-subheadline>
+    </cf-col>
+    <cf-col span="12" align="center">
+      <cf-button bg="#3b82f6" color="#ffffff">CTA</cf-button>
+    </cf-col>
+  </cf-row>
+</cf-section>
+```
+
+### GOOD: Separate rows for full-width elements (or stack in one column)
+
+**Option A - Multiple rows (preferred for elements needing different styling):**
+```html
+<cf-section bg="#ffffff" color="#1e293b" pt="80px" pb="80px">
+  <cf-row width="800px">
+    <cf-col span="12" align="center">
+      <cf-headline font-size="46px">Headline</cf-headline>
+    </cf-col>
+  </cf-row>
+  <cf-row width="800px">
+    <cf-col span="12" align="center">
+      <cf-subheadline font-size="20px">Subheadline</cf-subheadline>
+    </cf-col>
+  </cf-row>
+  <cf-row width="800px">
+    <cf-col span="12" align="center">
+      <cf-button bg="#3b82f6" color="#ffffff">CTA</cf-button>
+    </cf-col>
+  </cf-row>
+</cf-section>
+```
+
+**Option B - Single column (simplest, works great for stacking):**
+```html
+<cf-section bg="#ffffff" color="#1e293b" pt="80px" pb="80px">
+  <cf-row width="800px">
+    <cf-col span="12" align="center">
+      <cf-headline font-size="46px">Headline</cf-headline>
+      <cf-subheadline font-size="20px" mt="16px">Subheadline</cf-subheadline>
+      <cf-button bg="#3b82f6" color="#ffffff" mt="24px">CTA</cf-button>
+    </cf-col>
+  </cf-row>
+</cf-section>
+```
+
+**Rule of thumb:** If elements are all full-width and stacking vertically, put them in ONE column. Use separate rows only when you need different column configurations (e.g., one row with span="12" for a headline, another with three span="4" cards).
 
 ### BAD: cf-col inside cf-flex
 
