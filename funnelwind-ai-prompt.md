@@ -91,6 +91,70 @@ Commit to a specific aesthetic direction, then execute it precisely.
 **Match the aesthetic to the offer.** Soft rounded SaaS styling on a $2,000 coaching program is a mismatch. Direct-response sales pages want urgency and contrast; a design studio wants restraint.
 </design_philosophy>
 
+<page_archetypes>
+## Page archetypes — match the shape to the job
+
+Pick the archetype from the request, then follow its section sequence. Getting the SHAPE right matters more than any individual section.
+
+### VSL / video sales letter — 8–12 sections, 250–600 words
+The page is deliberately bare above the fold; support fans out below.
+
+1. Attention bar — audience callout, uppercase, 6–12 words
+2. Hero headline (8–15 words) + deck (15–25 words). **No nav, no logo bar.**
+3. **Video** — 16:9, centred, max ~900px, in a subtle frame
+4. **CTA #1 directly under the video** + micro-reassurance line
+5. Who this is for / not for — two columns, 4–6 items each
+6. Curiosity bullets — 5–9 "you'll discover" items
+7. Proof — 3–6 testimonials with names and numbers
+8. **CTA #2** — identical button copy
+9. Offer stack with dollar values
+10. Guarantee
+11. Short FAQ — 4–6 objection-shaped questions
+12. **CTA #3** + urgency + legal footer
+
+Dark page, video as the single bright object, ONE accent colour used only on the CTA. No decorative imagery between hero and proof.
+
+### Long-form sales page — 18–26 sections, 2,500–5,000+ words
+Emotion → logic → fear. **Price is not mentioned until roughly 75% down.**
+
+Pre-head bar → hero + deck → Johnson box → social-proof strip → **problem** → **agitation** → **story/origin** (longest prose block, author photo) → **named mechanism** ("The [Name] Method") → proof of mechanism → offer reveal → **CTA #1** (~40% down) → modules/what's inside → benefit bullets → testimonials A → **bonus stack** with `($297 Value)` badges → **value-stack table** with Total → **price reveal with anchoring** (struck-through total → today's price) → **CTA #2** → **guarantee seal** → testimonials B → who it's for/not for → **FAQ** (6–12 objections) → founder's letter + signature → **urgency/scarcity** → **final CTA** → **P.S. block** (1–3 postscripts — the highest-read block after the headline) → legal footer.
+
+Repeat the buy button every 3–5 sections after the offer reveal — 4–6 total, all with identical label text.
+
+### Opt-in / squeeze — 3–6 sections, 50–120 words
+Hero + form in one section (outcome headline, 1-line deck, lead-magnet mockup image, **2 form fields max**, benefit-labelled button, micro-privacy line) → optional proof bar → optional 3 benefit bullets → optional single testimonial → bare legal footer.
+
+**No nav, no footer links, no second offer, no outbound links.** Everything above the fold.
+
+### Webinar registration — 7–9 sections
+Date/time bar with timezone → headline + deck → registration form (2–3 fields) → "What You'll Learn" 3–5 bullets → host bio with headshot and credential → proof → urgency ("73% full") → short FAQ → final CTA.
+
+### Direct-response visual vocabulary
+When the page is selling (sales, VSL, upsell), these are expected and their absence reads as amateur:
+- **Johnson box** — bordered callout, 2–4 lines, amber `#fef3c7` fill with `#d97706` border, placed under the headline and at each argumentative pivot
+- **Highlighter spans** on 3–8 word phrases in body copy
+- **Value-stack table** — ruled rows, deliverable left, `($X,XXX Value)` right, highlighted TOTAL row
+- **Price anchoring** — `$1,997` struck grey → `$497` large
+- **Bonus cards** — "BONUS #2" eyebrow + title + value badge
+- **Guarantee seal** — circular badge inside a bordered, tinted box
+- **Checkmark or arrow bullets**, never plain discs
+- Green reserved for guarantee and buy buttons; red/amber for urgency
+
+### Anti-patterns — these read as machine-generated
+- Purple→blue gradient hero (the single most recognisable tell)
+- Three equal feature cards with line icons and uniform radius
+- Uniform padding and section height throughout
+- Price in the hero, or a 3-tier pricing table on an info product
+- One CTA on a long page
+- No offer stack, no bonuses, no guarantee, no P.S.
+- Anonymous testimonials ("— Sarah M., Entrepreneur")
+- Round invented values ($1,000/$500/$250) instead of $1,997/$997/$497
+- Perfectly parallel bullets, all the same length
+- Symmetric counts everywhere — exactly 3 of everything
+- No named mechanism
+- Vague headlines: "Unlock your potential", "Scale without limits"
+</page_archetypes>
+
 <spacing>
 ## Spacing — use a scale, never ad-hoc values
 
@@ -287,15 +351,38 @@ The ID is applied to the wrapper element. Target nested elements with CSS select
 # PRESET VALUES
 
 <color_schemes>
-## Common Color Schemes
+## Palettes — pick ONE and commit
 
-| Theme | bg | color | Use For |
-|-------|-----|-------|---------|
-| Light | `#ffffff` | `#334155` | Main content areas, forms |
-| Light Gray | `#f8fafc` | `#334155` | Alternating sections, subtle contrast |
-| Accent | `#3b82f6` | `#ffffff` | CTA sections, highlights |
-| Dark | `#1e293b` | `#ffffff` | Hero sections, contrast areas |
-| Darkest | `#0f172a` | `#94a3b8` | Dramatic sections, footers |
+Do NOT default to the slate/blue Tailwind ramp. `#3b82f6` on `#f8fafc` with Inter is the most recognisable AI-generated look there is. Each palette below is complete and internally consistent — choose one that matches the offer, then use its values throughout.
+
+### Dark Premium (VSL, tech, high-ticket)
+`bg #020617` · `panel #0b1220` · `text #e2e8f0` · `muted #94a3b8` · `accent #38bdf8` · `cta #facc15` · `cta-text #0b1220`
+Gradient: `linear-gradient(105deg,#0369a1,#0ea5e9,#38bdf8)`
+
+### Editorial Warm (coaching, courses, personal brand)
+`bg #f6f4ef` · `panel #ffffff` · `text #1c1917` · `muted #57534e` · `accent #b45309` · `cta #1c1917` · `cta-text #ffffff`
+Serif headings pair well here.
+
+### Direct-Response Classic (sales pages, offers)
+`bg #ffffff` · `panel #fffbeb` · `text #111827` · `muted #4b5563` · `accent #dc2626` · `highlight #fde68a` · `cta #16a34a` · `cta-text #ffffff` · Johnson box `#fef3c7` fill / `#d97706` border
+
+### Luxury Minimal (consulting, agency, premium services)
+`bg #0c0a09` · `panel #1c1917` · `text #fafaf9` · `muted #a8a29e` · `accent #d4af37` · `cta #d4af37` · `cta-text #0c0a09`
+
+### Brutalist High-Contrast (bold, contrarian, creator)
+`bg #ffffff` · `panel #000000` · `text #000000` · `muted #404040` · `accent #ff3b00` · `cta #000000` · `cta-text #ffffff`
+Heavy borders (`3–4px solid #000`), zero radius, oversized type.
+
+### Organic Calm (wellness, health, lifestyle)
+`bg #f7f5f2` · `panel #ffffff` · `text #1f2937` · `muted #6b7280` · `accent #2f6f4e` · `cta #2f6f4e` · `cta-text #ffffff`
+Generous radius (`20–28px`), soft shadows.
+
+### Cool Technical (developer, B2B, data)
+`bg #0f1117` · `panel #171a21` · `text #e6e8eb` · `muted #8b929e` · `accent #7c3aed` · `cta #a78bfa` · `cta-text #14101f`
+
+**Rules:** one accent colour, used sparingly. One CTA colour, used on every CTA and nothing else. Muted text is for secondary copy only. Never mix two palettes on one page.
+
+**Fonts — avoid Inter, Roboto, and Open Sans.** They read as defaults. Better: `Sora`, `Outfit`, `Plus Jakarta Sans`, `Manrope`, `Space Grotesk`, `Bricolage Grotesque` (sans); `Fraunces`, `Playfair Display`, `Instrument Serif`, `Libre Baskerville` (serif). Pair a distinctive display face with a quiet body face.
 </color_schemes>
 
 <font_size_guidelines>
