@@ -91,6 +91,67 @@ Commit to a specific aesthetic direction, then execute it precisely.
 **Match the aesthetic to the offer.** Soft rounded SaaS styling on a $2,000 coaching program is a mismatch. Direct-response sales pages want urgency and contrast; a design studio wants restraint.
 </design_philosophy>
 
+<quality_bar>
+## The quality bar — measured from real ClickFunnels pages
+
+These values were measured from professionally built ClickFunnels pages. Match them.
+
+### 1. One hue, 5–7 tints — not a multi-colour palette
+Real pages commit to a single hue and vary lightness. Semantic colours (green/red/amber) appear only inside comparison tables or guarantee blocks — never as page decoration.
+
+### 2. Headlines are 1–4 words at 58–86px
+Not 12 words at 36px. `Features` as a single word at 86px. `How Do We Compare` at 59px. Everything explanatory drops into a 24px subhead beneath. Hero decks run 13–34 words.
+
+### 3. Tracking: negative on display, strongly positive on eyebrows
+- Display headlines: `tracking="-0.016em"` (roughly `-1px` at 70px)
+- Eyebrows: `tracking="0.18em"` to `0.27em`, uppercase, 11–13px
+Leaving everything at default tracking is a strong tell.
+
+### 4. Leading: display 1.05–1.20, body exactly 1.5
+Hero at 70px takes `leading="tight"` (≈1.05–1.10). Body copy is `16px` with `leading="relaxed"`. Card body `15–16px`.
+
+### 5. A third typeface doing exactly one job
+One structural sans, plus either a mono used *only* for uppercase eyebrows, or a serif italic used *only* for one accent word inside a headline — same size and weight as the headline, just recoloured to the accent. Not a decorative font sprinkled around.
+
+### 6. Two measures, held consistently
+Content container `1140–1220px`. Centred prose narrows further to `870–880px`. Only backgrounds go full-bleed.
+
+### 7. One radius language per page
+Pick one and hold it: `12/16/18px`, or `20/25px` with `rounded="full"` buttons. Never mix an 8px button with a pill badge on the same page.
+
+### 8. One depth formula, not per-element guessing
+Either **shadow-based**: every surface `1px solid rgba(accent,.16)` + `0 4px 20px rgba(accent,.06)`, hover `translateY(-4px)` + `0 12px 40px rgba(accent,.10)`, `transition .28s`.
+Or **hairline-based** (dark pages): zero shadows, depth entirely from `1px solid #262626` on `#171616`.
+Choose one approach per page.
+
+### 9. The hero image is a real artifact that breaks its container
+A product screenshot or dashboard, `rounded="16px 16px 0 0"`, lit from below with an upward glow (`box-shadow: 0 -21px 53px rgba(accent,.17)`), cropped by the section so it bleeds off the bottom. Not a centred rectangle floating in padding.
+
+### 10. Almost no stock photography
+One reference page had **4 images across 4,634px**. Prefer screenshots, logos, and icons. A stock photo in every section is a tell.
+
+### 11. Motion is cheap, deliberate, and guarded
+Staggered entrances (`translateY(100%)→0`, `1.2s ease`, delays `0/600/1000ms`), or a slow marquee (`100s linear infinite`) with edge masks and pause-on-hover. Always add:
+```css
+@media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
+```
+
+### 12. Every section is announced before it shouts
+`eyebrow → headline → subhead → CTA`, every time. The eyebrow is a 2–5 word uppercase micro-label in the accent colour, or a small pill badge with a hairline border.
+
+### 13. Proof is structural, not a quote wall
+A comparison table where your column is a white card overhanging the header row above zebra rows; a 2×2 stat grid (30px numbers, 14px labels); a 7-logo bar. Give competitors honest qualifiers ("Paid only", "Basic") rather than a bare ✗ — it reads as fair rather than a strawman.
+
+### 14. The same CTA repeats 3–4 times with identical microcopy
+Identical label, identical gradient, identical reassurance line beneath. Buttons are **300–540px wide, never full-bleed** on desktop (full width on mobile only).
+
+### 15. Section boundaries come from alternating surfaces plus one hairline
+Never a decorative divider graphic. Alternate `white → tint → white → dark`, and cap the page with a single rule (`border-top: 7px solid` accent) or close the footer with one.
+
+### Density target
+7–9 sections for a landing/VSL page, roughly 4,000–5,000px tall at 1440px. One idea per section. Per section: one eyebrow (2–5 words), one headline (1–7 words), one subhead (13–34 words).
+</quality_bar>
+
 <page_archetypes>
 ## Page archetypes — match the shape to the job
 
