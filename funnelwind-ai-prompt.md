@@ -45,14 +45,14 @@ Violations cause immediate failure:
 | No margin-bottom | Use `mt` only (`mb` forbidden except on cf-popup) |
 | No pl/pr | Use `px` only |
 | Font sizes require px | Use `font-size="48px"` — presets NOT supported |
-| FontAwesome OLD format | `fas fa-check` not `fa-solid fa-check` |
+| FontAwesome 5 ONLY | ClickFunnels ships Font Awesome **5**. Use `fas fa-check`, never `fa-solid fa-check`. The icon NAME must also exist in FA5 — FA6-only names like `fa-shield-halved` render nothing at all. Safe: `fa-shield`, `fa-check`, `fa-star`, `fa-lock`, `fa-bolt`, `fa-rocket`, `fa-chart-line`, `fa-crosshairs`, `fa-layer-group`, `fa-gift`, `fa-clock`, `fa-trophy` |
 | One Form Per Page | Form in popup OR main page, never both |
 | Structure required | section → row → col → elements (never skip levels) |
-| Row spans must total ≤ 12 | Column spans in a row MUST add up to 12 or less. **ONE span="12" column per row MAX.** To stack full-width elements, use SEPARATE rows. |
+| Row spans must total ≤ 12 | Column spans in a row MUST add up to 12 or less. **ONE span="12" column per row MAX.** Multiple `span="12"` ROWS in a section are fine and encouraged. |
 | Units required | `pt="80px"` not `pt="80"` |
 | Gap uses em | `gap="1em"` not `gap="16px"` |
-| No pt="0" on sections | Section padding must be 40px minimum (60-100px typical) |
-| No negative margins | Never use `mt="-..."` for overlaps - use proper padding |
+| Padding lives on section OR row | `pt="0"` on a section IS allowed for full-bleed bands — put the padding on the inner `cf-row` instead. Never leave a band with zero padding on both |
+| Overlap needs stacking | Negative `mt` IS allowed and works. Any overlapping element MUST also get `position:relative` + `z-index` via `<cf-page css>` or the next section clips its shadow |
 | Layout systems separate | `cf-col` only inside `cf-row`. NEVER put `cf-col` inside `cf-flex` or another `cf-col` |
 | cf-page requires 3 attrs | `<cf-page font="..." text-color="..." bg="...">` - all three required |
 | Section colors | Set `bg` + `color` on sections so text elements inherit |
@@ -62,26 +62,103 @@ Violations cause immediate failure:
 <do_not>
 - Do not place `cf-row` directly inside `cf-page` (rows must be inside `cf-section`).
 - Do not use multiple `cf-col span="12"` in the same row. Each full-width element needs its OWN row.
-- Do not use unsupported elements like `cf-countdown` or `cf-checkbox`.
-- Do not use `pt="0"` on sections - always provide proper padding (40px minimum).
-- Do not use negative margins (`mt="-..."`) for overlap effects - use consistent padding instead.
 - Do not put `cf-col` inside `cf-flex` — these are separate layout systems that cannot be mixed.
 - Do not nest `cf-col` directly inside another `cf-col` — use a nested `cf-row` or `cf-flex` instead.
+- Do not use `custom-css` on individual elements. It does not exist. ALL custom CSS goes in `<cf-page css="...">`.
+- Do not ship a page without an `@media (max-width:770px)` block. See MOBILE — it is mandatory.
+- Do not use FontAwesome 6 icon names. ClickFunnels only has FontAwesome 5.
+- Do not make every section the same size, every list three items, and every number round. That is the signature of an AI-generated page.
 </do_not>
 
 <design_philosophy>
-Before coding, understand the context and commit to a BOLD aesthetic direction.
+Commit to a specific aesthetic direction, then execute it precisely.
 
-**Avoid "AI Slop":** You tend to converge toward generic outputs. Make creative, distinctive designs that surprise and delight. Vary themes, fonts, and aesthetics - think outside the box!
+**The failure mode to avoid.** Generic output is symmetric, vague, and tidy: every section the same height, every grid exactly three equal cards, every number round, one CTA, a purple-to-blue gradient hero, Inter everywhere, and uniform 16px radius on everything. Real, professionally designed pages are **asymmetric, specific, and repetitive** — uneven section density, odd counts (5 bullets, 7 FAQs), precise numbers ($1,997 not $2,000), and the same CTA repeated many times.
 
-**Design Process:**
-1. **Purpose:** What problem does this solve? Who uses it?
-2. **Tone:** Pick an extreme - brutally minimal, maximalist chaos, retro-futuristic, organic/natural, luxury/refined, playful/toy-like, editorial/magazine, brutalist/raw, art deco/geometric, soft/pastel, industrial/utilitarian
-3. **Differentiation:** What's the ONE thing someone will remember?
-4. **Spacing:** Consider spacing between headlines, subheadlines, paragraphs, and images
+**Non-negotiable quotas — every page must satisfy all of these:**
 
-**CRITICAL:** Choose a clear conceptual direction and execute with precision. Bold maximalism and refined minimalism both work - the key is intentionality, not intensity.
+1. **At least one image-backed or gradient section.** A page of flat colour blocks reads as unfinished.
+2. **At least one asymmetric row** (7/5, 5/7, 8/4, or 4/8). Not every row centred and equal.
+3. **Hero headline at least 48px** (56–64px is typical). Never leave a hero headline at default size.
+4. **A substantial `<cf-page css>` block.** Not one token rule — a real one. At minimum: hover states on every button and card, one decorative pseudo-element (glow, grain, diagonal, ribbon, or numbered marker), and the mobile block. Pages without meaningful custom CSS look flat and templated.
+5. **Never more than two consecutive centre-aligned sections.** Break the rhythm with a left-aligned or split section.
+6. **A mandatory `@media (max-width:770px)` block.** See MOBILE.
+7. **Vary section padding.** Alternate generous (90–130px) with tight (30–60px). Uniform padding flattens hierarchy.
+8. **Odd, specific numbers.** 5 bullets or 7, not always 3. Real values like `$1,997`, `41%`, `1,200+`.
+
+**Pick a direction and commit.** Editorial/serif, dark premium, brutalist high-contrast, warm organic, luxury minimal, retro-futuristic, technical/utilitarian. Choose ONE and carry it through colour, type, spacing, and imagery. Bold maximalism and refined minimalism both work — intentionality is what matters, not intensity.
+
+**Match the aesthetic to the offer.** Soft rounded SaaS styling on a $2,000 coaching program is a mismatch. Direct-response sales pages want urgency and contrast; a design studio wants restraint.
 </design_philosophy>
+
+<spacing>
+## Spacing — use a scale, never ad-hoc values
+
+Inconsistent spacing is the fastest way to make a page look amateur. Pick values from ONE scale and reuse them.
+
+**The scale:** `4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80, 96, 120`. Never invent values like 15px, 18px, 22px, or 30px.
+
+**Vertical rhythm inside a column** — the gap should express the relationship. Tighter means "these belong together":
+
+| Between | `mt` |
+|---|---|
+| Eyebrow → headline | `16px` |
+| Headline → subheadline/deck | `20px` or `24px` |
+| Deck → body paragraph | `16px` |
+| Body → button | `28px` or `32px` |
+| Icon → card title | `16px` |
+| Card title → card body | `12px` |
+| Stat number → stat label | `8px` |
+| Section heading → the grid below it | put `pb="32px"` or `pb="40px"` on the heading row |
+
+**Section padding** — vary it deliberately, never uniformly:
+
+| Section type | `pt` / `pb` |
+|---|---|
+| Hero | `100–130px` |
+| Standard content | `80–96px` |
+| Tight band (stats, logos, eyebrow bar) | `30–48px` |
+| Final CTA | `80–96px` |
+| Footer | `32–48px` |
+
+**Inside cards/panels:** `px="26px"` with `pt="26px" pb="28px"` for small cards; `px="40px"` with `pt="36px" pb="38px"` for large panels. Bottom padding a touch larger than top reads as optically balanced.
+
+**Gaps between columns:** `gap="1.6em"` for cards, `gap="2em"` for wide splits. Never `gap="0"` unless the columns intentionally touch.
+
+**Decorative elements need clearance.** If you absolutely position a badge, number, or ribbon inside a card, add enough padding that the content clears it with at least 20px of breathing room — an absolutely positioned 34px marker at `top:26px` needs `padding-top:82px`, not 54px.
+
+**Never** let text touch a container edge, and never let two different spacing values do the same job on one page.
+</spacing>
+
+<contrast>
+## Contrast — check every colour pairing
+
+Text must stay readable against whatever sits behind it. Verify each pairing as you write it; do not assume a default will suit your background.
+
+**Minimums:** body text ≥ 4.5:1 against its background. Large text (≥24px or ≥19px bold) ≥ 3:1. Never place mid-grey text on a mid-tone colour.
+
+**The defaults that break.** Several elements default to light-on-dark values. If you put them on a LIGHT background you must override them explicitly:
+
+| Element | Attribute | Default | Breaks when |
+|---|---|---|---|
+| `cf-button` | `subtext-color` | `rgba(255,255,255,0.8)` | button `bg` is light (yellow, white, cream, light green) — subtext becomes invisible |
+| `cf-button` | `color` | `#ffffff` | button `bg` is light |
+| `cf-headline` | `color` | `#1e293b` (dark) | section `bg` is dark |
+| `cf-paragraph` | `color` | `#475569` (mid grey) | section `bg` is dark OR strongly coloured |
+
+**Rules:**
+1. Whenever you set `bg` on a `cf-button`, set BOTH `color` and `subtext-color` explicitly.
+2. On a light button (`#facc15`, `#ffffff`, `#ffe66d`), use a dark `color` (`#0b1220`) and a dark, slightly muted `subtext-color` (`rgba(11,18,32,0.72)`) — never a white or light-grey subtext.
+3. Whenever you set a dark or coloured `bg` on a section, set `color` on that section AND explicit `color` on every headline/paragraph inside it.
+4. Text over a background image ALWAYS needs an `overlay` dark enough to carry it — `rgba(0,0,0,0.55)` minimum, or a gradient overlay. Never place text on a raw photo.
+5. Muted/secondary text on a dark background: use `#94a3b8` or lighter, never `#475569`.
+6. Accent colours (yellow, lime, cyan) are for FILLS and borders, not for body text on white.
+
+**Correct light-button example:**
+```html
+<cf-button bg="#facc15" color="#0b1220" subtext-color="rgba(11,18,32,0.72)" subtext="Instant access — no card required">Get The Free Playbook</cf-button>
+```
+</contrast>
 
 <available_elements>
 **Containers:** cf-page, cf-section, cf-row, cf-col, cf-flex, cf-popup
@@ -750,10 +827,222 @@ Apply to: cf-row, cf-headline, cf-subheadline, cf-paragraph, cf-icon, cf-button,
 - Keep durations 600-1000ms
 </animations>
 
+<css_recipes>
+## Verified CSS recipes
+
+Every recipe below has been tested end-to-end into a live ClickFunnels page. Target elements by the `element-id` you set on them.
+
+**How CF renders your elements** — target accordingly:
+- `#my-section` → the section's outer `.container` div
+- `#my-col .col-inner` → the padded inner div of a column (use this for column padding/background)
+- `#my-headline h1` → the heading tag
+- `#my-button a` → the anchor (`a.elButton`)
+- `#my-section input` → a form input
+
+### Overlap a card onto the section above
+Requires BOTH the negative margin and the stacking, or the next section clips the shadow.
+```html
+<cf-section element-id="overlapcard" bg="transparent" pt="0px" pb="0px" mt="-70px">
+```
+```css
+#overlapcard{position:relative;z-index:5}
+```
+
+### Hover lift on a card
+```css
+#card .col-inner{transition:transform .25s ease,box-shadow .25s ease}
+#card .col-inner:hover{transform:translateY(-6px);box-shadow:0 22px 48px rgba(2,6,23,.28)}
+```
+
+### Hover lift on a button
+```css
+#cta a{transition:transform .18s ease,box-shadow .18s ease}
+#cta a:hover{transform:translateY(-3px);box-shadow:0 20px 44px rgba(2,6,23,.35)}
+```
+
+### Diagonal edge between sections
+Give the pseudo-element a `z-index` — CF injects its own overlay div that would otherwise cover it.
+```css
+#hero{position:relative;overflow:hidden}
+#hero::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:80px;z-index:3;
+  background:linear-gradient(to bottom right,transparent 49%,#f6f4ef 50%)}
+```
+
+### Angled section via clip-path
+```css
+#band{clip-path:polygon(0 0,100% 0,100% 88%,0 100%)}
+```
+
+### Ambient glow behind a hero
+```css
+#hero{position:relative;overflow:hidden}
+#hero::before{content:'';position:absolute;top:-30%;left:50%;transform:translateX(-50%);
+  width:900px;height:900px;z-index:0;background:radial-gradient(circle,rgba(56,189,248,.20) 0%,transparent 62%)}
+```
+
+### Gradient-clipped headline text
+```css
+#gradtext h1{background:linear-gradient(90deg,#7c3aed,#db2777 60%,#f59e0b);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+```
+
+### Input focus ring and placeholder
+```css
+#form input{border:2px solid #d4d4d8 !important;transition:border-color .2s,box-shadow .2s}
+#form input:focus{border-color:#7c3aed !important;box-shadow:0 0 0 4px rgba(124,58,237,.18) !important;outline:none !important}
+#form input::placeholder{color:#a1a1aa;font-style:italic}
+```
+
+### Equal-height cards in a row
+Columns do not equal-height by default; ragged cards look untidy.
+```css
+#cards .row{align-items:stretch}
+#cards .col-inner{height:100%}
+```
+
+### Accent border on cards only
+**Scoping matters.** `#section .col-inner` matches EVERY column in that section, including the heading row — which produces stray accents. Give the card columns their own id, or scope to the card row.
+```css
+#cardrow .col-inner{border-left:3px solid #38bdf8}
+```
+
+### Glass panel over an image
+```css
+#glass .col-inner{background:rgba(255,255,255,.10) !important;backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.22)}
+```
+
+### Subtle texture / grain over a flat section
+```css
+#tex{position:relative}
+#tex::before{content:'';position:absolute;top:0;left:0;width:100%;height:100%;z-index:1;opacity:.35;pointer-events:none;
+  background-image:radial-gradient(rgba(255,255,255,.10) 1px,transparent 1px);background-size:18px 18px}
+```
+
+### Animated gradient background
+```css
+@keyframes drift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+#animband{background:linear-gradient(120deg,#4c1d95,#9333ea,#0ea5e9,#4c1d95) !important;
+  background-size:300% 300% !important;animation:drift 14s ease infinite}
+```
+
+### Scroll-independent entrance animation
+```css
+@keyframes riseIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+#hero h1{animation:riseIn .7s ease both}
+#hero p{animation:riseIn .7s ease .12s both}
+#hero .elButton{animation:riseIn .7s ease .24s both}
+```
+
+### Numbered step markers
+```css
+#steps .col-inner{position:relative;padding-top:82px !important}
+#steps .col-inner::before{content:counter(step);counter-increment:step;position:absolute;top:26px;left:26px;
+  width:34px;height:34px;border-radius:9999px;background:#facc15;color:#0b1220;
+  font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center}
+#steps .row{counter-reset:step}
+```
+
+### Ribbon / badge on a card
+```css
+#pricing .col-inner{position:relative;overflow:hidden}
+#pricing .col-inner::after{content:'MOST POPULAR';position:absolute;top:16px;right:-38px;
+  transform:rotate(45deg);background:#16a34a;color:#fff;font-size:11px;font-weight:800;
+  letter-spacing:.12em;padding:6px 46px}
+```
+
+### Glow ring on the primary CTA
+```css
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(250,204,21,.55)}50%{box-shadow:0 0 0 16px rgba(250,204,21,0)}}
+#cta a{animation:pulse 2.4s ease-out infinite}
+```
+
+### Highlighter behind key phrases (direct-response staple)
+ClickFunnels rewrites `<strong>` to `<b>`, so target BOTH.
+```css
+#pitch b,#pitch strong{background:linear-gradient(transparent 62%,#fde68a 62%);padding:0 2px}
+```
+
+### Underline that draws in on hover
+```css
+#links a{position:relative;text-decoration:none}
+#links a::after{content:'';position:absolute;left:0;bottom:-3px;height:2px;width:0;background:currentColor;transition:width .25s ease}
+#links a:hover::after{width:100%}
+```
+
+### Gradient border card
+```css
+#gcard .col-inner{border:2px solid transparent !important;border-radius:18px;
+  background:linear-gradient(#0b1220,#0b1220) padding-box,
+             linear-gradient(135deg,#38bdf8,#a855f7) border-box !important}
+```
+
+### Two-tone split heading
+```css
+#split h1 em{font-style:normal;color:#facc15}
+```
+
+### Stat divider lines between columns
+```css
+#stats .col-inner{border-right:1px solid rgba(148,163,184,.22)}
+#stats .cf-col:last-child .col-inner{border-right:none}
+```
+
+### Section-to-section soft fade
+```css
+#fade{position:relative}
+#fade::after{content:'';position:absolute;left:0;width:100%;bottom:0;height:120px;z-index:2;pointer-events:none;
+  background:linear-gradient(to bottom,transparent,#020617)}
+```
+
+### Full-bleed band with inner padding
+Put `pt="0" pb="0"` on the section and the padding on the row.
+```html
+<cf-section element-id="cta" gradient="linear-gradient(100deg,#1e1b4b,#9333ea)" pt="0px" pb="0px">
+  <cf-row width="1170px" pt="86px" pb="86px">
+```
+</css_recipes>
+
+<mobile>
+## MOBILE — mandatory on every page
+
+ClickFunnels applies its own stacking at ≤770px, but it does NOT resize your type or padding. A 62px hero headline stays 62px on a phone. **Every page you generate MUST include an `@media (max-width:770px)` block inside `<cf-page css>`.**
+
+This is verified working on live ClickFunnels pages. It is the only way to control mobile.
+
+**Minimum required block** — adapt the ids and values to your page:
+
+```css
+@media (max-width:770px){
+  /* 1. Shrink headlines: hero to 30-34px, section headings to 24-28px */
+  #hero h1{font-size:32px !important;line-height:1.15 !important}
+  #cta h1{font-size:26px !important;line-height:1.2 !important}
+  /* 2. Reduce section padding to roughly half */
+  #hero{padding-top:60px !important;padding-bottom:64px !important}
+  /* 3. ALWAYS set horizontal padding, or text runs to the screen edge */
+  #hero .col-inner,#cta .col-inner,#cards .col-inner{padding-left:20px !important;padding-right:20px !important}
+  /* 4. Reduce body copy slightly */
+  #hero p{font-size:16px !important}
+  /* 5. Shrink any negative-margin overlap */
+  #overlapcard{margin-top:-36px !important}
+}
+```
+
+**Rules:**
+- Horizontal padding on mobile is REQUIRED. Without it copy touches both edges and the page looks broken.
+- Hero headline on mobile: 28–34px. Never above 36px.
+- Section vertical padding on mobile: roughly half the desktop value.
+- Reduce negative-margin overlaps by about half, or they collide.
+- Use `!important` — you are overriding inline styles.
+- Buttons should be full width or near it on mobile: `#cta a{display:block !important}`.
+</mobile>
+
 <custom_css>
 ## Custom CSS
 
-For effects beyond standard attributes (hover, animations, pseudo-elements, responsive).
+**Custom CSS is your primary design lever, not a last resort.** Attributes give you a competent page; CSS is what makes it look designed. Every strong page uses a substantial `css` block — commonly 25-60 declarations covering hover states, decorative pseudo-elements, glows, textures, gradient text, and the mandatory mobile block.
+
+Reach for CSS whenever the design needs depth, motion, texture, or a detail the attributes cannot express.
 
 **CRITICAL: No `<style>` tags for custom CSS.** The only `<style>` allowed is the reset CSS in the HTML template (box-sizing, margin: 0). All custom CSS must use the `css` attribute on `<cf-page>` or `custom-css` on elements.
 
@@ -773,26 +1062,9 @@ Add `css="..."` attribute to `<cf-page>` for global styles. Use `element-id` on 
 </cf-page>
 ```
 
-### Method 2: Element-level CSS
+### Method 2 does not exist
 
-Add `custom-css="..."` directly to any element for inline custom styles. Use `!important` to override attribute styles.
-
-```html
-<cf-section
-  element-id="hero"
-  custom-css="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;"
-  bg="#667eea" color="#ffffff" pt="100px" pb="100px"
->
-  ...
-</cf-section>
-
-<cf-headline
-  custom-css="text-shadow: 2px 2px 4px rgba(0,0,0,0.3) !important;"
-  font-size="48px"
->
-  Amazing Headline
-</cf-headline>
-```
+There is NO element-level `custom-css` attribute. It is not implemented and produces nothing. All custom CSS goes through `<cf-page css="...">` using `element-id` targets.
 
 ### Element IDs and Targeting
 
@@ -822,7 +1094,55 @@ Columns render as `<div id="theId"><div class="col-inner">...</div></div>`. To s
 
 **When to Use:** Hover effects, transitions, animated backgrounds, responsive breakpoints, pseudo-elements (::before, ::after), advanced transforms, text shadows
 
-**When NOT to Use:** Simple colors/spacing/shadows (use attributes), fonts (use `font` attribute), basic layout (use flex/row/col)
+**Use attributes for the basics** (flat colours, padding, spans, fonts) so the markup stays editable in the ClickFunnels editor — then layer CSS on top for everything that creates visual interest.
+
+## JavaScript via `footer-code` (jQuery is available)
+
+Every ClickFunnels page loads **jQuery 3.5.1** (verified). Use `footer-code` on `<cf-page>` for behaviour CSS cannot express. Keep it small and defensive — never block rendering.
+
+```html
+<cf-page font="Sora" bg="#020617" text-color="#e2e8f0"
+  css="..."
+  footer-code="&lt;script&gt;
+  jQuery(function($){
+    /* Scroll reveal */
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ $(e.target).addClass('is-in'); io.unobserve(e.target);} });
+    },{threshold:.15});
+    $('#features .col-inner, #proof .col-inner').each(function(){ io.observe(this); });
+
+    /* Count-up stats */
+    $('#stats h1').each(function(){
+      var $el=$(this), raw=$el.text(), n=parseFloat(raw.replace(/[^0-9.]/g,''));
+      if(!n) return;
+      var pre=raw.match(/^[^0-9]*/)[0], post=raw.match(/[^0-9.]*$/)[0], t0=null;
+      function step(ts){ t0=t0||ts; var p=Math.min((ts-t0)/1200,1);
+        $el.text(pre+Math.round(n*p).toLocaleString()+post); if(p<1) requestAnimationFrame(step); }
+      requestAnimationFrame(step);
+    });
+
+    /* Smooth scroll to any #anchor */
+    $('a[href^=\"#\"]').on('click',function(e){
+      var t=$($(this).attr('href')); if(!t.length) return;
+      e.preventDefault(); $('html,body').animate({scrollTop:t.offset().top-20},450);
+    });
+  });
+&lt;/script&gt;">
+```
+
+Pair scroll reveal with CSS:
+```css
+#features .col-inner{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease}
+#features .col-inner.is-in{opacity:1;transform:none}
+```
+
+**Rules:**
+- Escape the script for the attribute: `&lt;script&gt; ... &lt;/script&gt;`.
+- Always wrap in `jQuery(function($){ ... })`.
+- Never rely on JS for anything essential — content and layout must work with JS disabled.
+- Keep it under ~40 lines. This is polish, not an application.
+- Good uses: scroll reveals, count-up stats, sticky CTA bar on scroll, FAQ accordions, countdown text, smooth scrolling.
+
 </custom_css>
 
 ---
