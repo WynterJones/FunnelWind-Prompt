@@ -1531,7 +1531,9 @@ Every page should end with a footer section:
 ---
 
 <master_example>
-## Complete Example
+## Complete example — VSL landing page, Dark Premium
+
+Study the proportions: 56px hero headline, one accent (`#38bdf8`) and one CTA colour (`#facc15`), contrast-correct button subtext, spacing from the scale, a substantial CSS block, and a mandatory mobile block.
 
 ```html
 <!DOCTYPE html>
@@ -1539,7 +1541,7 @@ Every page should end with a footer section:
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>The Future of SaaS</title>
+  <title>Cut Your Ad Spend 41%</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6/css/all.min.css">
   <script src="https://cdn.jsdelivr.net/npm/cf-elements@1.0.6/cf-elements.js"></script>
   <style>
@@ -1548,76 +1550,144 @@ Every page should end with a footer section:
   </style>
 </head>
 <body>
-<cf-page bg="#ffffff" text-color="#334155" font="Syne">
-  <cf-section bg="#1e293b" color="#ffffff" pt="100px" pb="100px" video-bg="https://www.youtube.com/watch?v=K8Hzd2S2Z0c" video-bg-overlay="rgba(0,0,0,0.6)">
-    <cf-row width="1170px">
-      <cf-col span="7" align="left">
-        <cf-headline element-id="hero-title" font-size="48px" align="left" weight="bold">The Future of SaaS</cf-headline>
-        <cf-paragraph font-size="18px" align="left" mt="20px" leading="relaxed">Build faster with FunnelWind.</cf-paragraph>
-        <cf-flex direction="row" gap="1em" mt="30px" justify="start">
-          <cf-button bg="#3b82f6" color="#ffffff" action="popup" icon="fas fa-bolt" shadow="md" rounded="lg" align="left">Get Started</cf-button>
-          <cf-button bg="transparent" color="#ffffff" border="1" border-color="#ffffff" href="#demo" rounded="lg" align="left">Live Demo</cf-button>
-        </cf-flex>
-      </cf-col>
-    </cf-row>
-  </cf-section>
+<cf-page font="Sora" text-color="#e2e8f0" bg="#020617"
+  css="#vhero{position:relative;overflow:hidden}
+#vhero::before{content:'';position:absolute;top:-30%;left:50%;transform:translateX(-50%);width:900px;height:900px;z-index:0;background:radial-gradient(circle,rgba(56,189,248,.20) 0%,transparent 62%)}
+#videowrap{position:relative;z-index:6}
+#videowrap .col-inner{box-shadow:0 40px 90px rgba(2,6,23,.65)}
+#cta1 a,#cta2 a{transition:transform .18s ease,box-shadow .18s ease}
+#cta1 a:hover,#cta2 a:hover{transform:translateY(-3px);box-shadow:0 22px 46px rgba(250,204,21,.42)}
+#proof{border-top:1px solid rgba(148,163,184,.18);border-bottom:1px solid rgba(148,163,184,.18)}
+#cardrow .col-inner{border-left:3px solid #38bdf8;opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease}
+#cardrow .col-inner.is-in{opacity:1;transform:none}
+#guarantee .col-inner{border:2px dashed rgba(250,204,21,.55)}
+@media (max-width:770px){
+#vhero{padding-top:60px !important;padding-bottom:56px !important}
+#vhero h1{font-size:32px !important;line-height:1.15 !important}
+#vhero p{font-size:16px !important}
+#vhero .col-inner,#videowrap .col-inner,#cardrow .col-inner,#guarantee .col-inner,#cta2 .col-inner{padding-left:20px !important;padding-right:20px !important}
+#bullets h1,#cta2 h1{font-size:26px !important;line-height:1.2 !important}
+#cta1 a,#cta2 a{display:block !important}
+}"
+  footer-code="&lt;script&gt;
+jQuery(function($){
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ $(e.target).addClass('is-in'); io.unobserve(e.target);} });
+  },{threshold:.15});
+  $('#cardrow .col-inner').each(function(){ io.observe(this); });
+});
+&lt;/script&gt;">
 
-  <cf-section bg="#f8fafc" color="#334155" pt="80px" pb="80px">
-    <cf-row width="960px" pb="40px">
-      <cf-col span="12" align="center">
-        <cf-headline font-size="36px" align="center">Why Choose Us</cf-headline>
-      </cf-col>
-    </cf-row>
-    <cf-row width="960px" gap="1.5em">
-      <cf-col span="4" bg="#ffffff" shadow="lg" rounded="lg" px="24px" pt="32px" pb="32px" align="center">
-        <cf-icon icon="fas fa-lock" size="40px" color="#3b82f6" pt="0" pb="0" mt="0"></cf-icon>
-        <cf-headline font-size="24px" align="center" mt="15px">Secure</cf-headline>
-        <cf-paragraph font-size="14px" align="center">Enterprise-grade security.</cf-paragraph>
-      </cf-col>
-      <cf-col span="4" bg="#ffffff" shadow="lg" rounded="lg" px="24px" pt="32px" pb="32px" align="center">
-        <cf-icon icon="fas fa-rocket" size="40px" color="#3b82f6" pt="0" pb="0" mt="0"></cf-icon>
-        <cf-headline font-size="24px" align="center" mt="15px">Fast</cf-headline>
-        <cf-paragraph font-size="14px" align="center">Optimized for speed.</cf-paragraph>
-      </cf-col>
-      <cf-col span="4" bg="#ffffff" shadow="lg" rounded="lg" px="24px" pt="32px" pb="32px" align="center">
-        <cf-icon icon="fas fa-chart-line" size="40px" color="#3b82f6" pt="0" pb="0" mt="0"></cf-icon>
-        <cf-headline font-size="24px" align="center" mt="15px">Analytics</cf-headline>
-        <cf-paragraph font-size="14px" align="center">Track everything.</cf-paragraph>
-      </cf-col>
-    </cf-row>
-  </cf-section>
-
-  <cf-section bg="#3b82f6" color="#ffffff" pt="60px" pb="60px">
+  <cf-section element-id="vhero" bg="#020617" pt="80px" pb="80px">
     <cf-row width="960px">
       <cf-col span="12" align="center">
-        <cf-headline font-size="36px" align="center">Ready to Start?</cf-headline>
-        <cf-button bg="#ffffff" color="#3b82f6" action="popup" mt="24px" shadow="md" rounded="lg">Start Free Trial</cf-button>
+        <cf-paragraph font-size="12px" tracking="0.2em" transform="uppercase" color="#38bdf8" align="center" mt="0">Free Training / Limited Time</cf-paragraph>
+        <cf-headline font-size="56px" weight="800" color="#ffffff" align="center" leading="tight" mt="16px">How 1,200 Operators Cut Their Ad Spend 41% In One Quarter</cf-headline>
+        <cf-paragraph font-size="19px" color="#94a3b8" align="center" leading="relaxed" mt="20px">Watch the 12-minute breakdown. No fluff, no pitch until the end.</cf-paragraph>
       </cf-col>
     </cf-row>
   </cf-section>
 
-  <cf-section bg="#0f172a" color="#94a3b8" pt="40px" pb="40px">
+  <cf-section element-id="videowrap" bg="transparent" pt="0px" pb="0px">
+    <cf-row width="900px">
+      <cf-col span="12" bg="#0b1220" rounded="2xl" px="16px" pt="16px" pb="16px">
+        <cf-video url="https://www.youtube.com/watch?v=K8Hzd2S2Z0c" rounded="xl"></cf-video>
+      </cf-col>
+    </cf-row>
+  </cf-section>
+
+  <cf-section element-id="cta1" bg="#020617" pt="32px" pb="64px">
+    <cf-row width="900px">
+      <cf-col span="12" align="center">
+        <cf-button href="#claim" bg="#facc15" color="#0b1220" subtext-color="rgba(11,18,32,0.72)" subtext="Instant access — no card required" size="19px" weight="800" px="48px" py="20px" rounded="full" shadow="xl" align="center">Get The Free Playbook</cf-button>
+      </cf-col>
+    </cf-row>
+  </cf-section>
+
+  <cf-section element-id="proof" bg="#0b1220" pt="32px" pb="32px">
+    <cf-row width="1170px">
+      <cf-col span="3" align="center">
+        <cf-headline font-size="34px" weight="800" color="#facc15" align="center" mt="0">1,200+</cf-headline>
+        <cf-paragraph font-size="12px" tracking="0.14em" transform="uppercase" color="#94a3b8" align="center" mt="8px">Operators trained</cf-paragraph>
+      </cf-col>
+      <cf-col span="3" align="center">
+        <cf-headline font-size="34px" weight="800" color="#facc15" align="center" mt="0">41%</cf-headline>
+        <cf-paragraph font-size="12px" tracking="0.14em" transform="uppercase" color="#94a3b8" align="center" mt="8px">Avg. spend cut</cf-paragraph>
+      </cf-col>
+      <cf-col span="3" align="center">
+        <cf-headline font-size="34px" weight="800" color="#facc15" align="center" mt="0">$18M</cf-headline>
+        <cf-paragraph font-size="12px" tracking="0.14em" transform="uppercase" color="#94a3b8" align="center" mt="8px">Ad spend managed</cf-paragraph>
+      </cf-col>
+      <cf-col span="3" align="center">
+        <cf-headline font-size="34px" weight="800" color="#facc15" align="center" mt="0">4.9/5</cf-headline>
+        <cf-paragraph font-size="12px" tracking="0.14em" transform="uppercase" color="#94a3b8" align="center" mt="8px">Rated by members</cf-paragraph>
+      </cf-col>
+    </cf-row>
+  </cf-section>
+
+  <cf-section element-id="bullets" bg="#020617" pt="96px" pb="96px">
+    <cf-row width="1170px" pb="40px">
+      <cf-col span="12" align="center">
+        <cf-headline font-size="40px" weight="800" color="#ffffff" align="center" mt="0">What the training covers</cf-headline>
+      </cf-col>
+    </cf-row>
+    <cf-row element-id="cardrow" width="1170px" gap="1.6em">
+      <cf-col span="4" bg="#0b1220" rounded="xl" px="26px" pt="26px" pb="28px" align="left">
+        <cf-icon icon="fas fa-crosshairs" size="26px" color="#38bdf8" align="left" pt="0" pb="0"></cf-icon>
+        <cf-headline font-size="19px" weight="700" color="#f1f5f9" align="left" mt="16px">The 3-signal audit</cf-headline>
+        <cf-paragraph font-size="15px" color="#94a3b8" align="left" leading="relaxed" mt="12px">Find the wasted 40% of spend in under an hour, without new tooling.</cf-paragraph>
+      </cf-col>
+      <cf-col span="4" bg="#0b1220" rounded="xl" px="26px" pt="26px" pb="28px" align="left">
+        <cf-icon icon="fas fa-layer-group" size="26px" color="#38bdf8" align="left" pt="0" pb="0"></cf-icon>
+        <cf-headline font-size="19px" weight="700" color="#f1f5f9" align="left" mt="16px">Offer restacking</cf-headline>
+        <cf-paragraph font-size="15px" color="#94a3b8" align="left" leading="relaxed" mt="12px">Reorder what you sell so the same traffic converts materially better.</cf-paragraph>
+      </cf-col>
+      <cf-col span="4" bg="#0b1220" rounded="xl" px="26px" pt="26px" pb="28px" align="left">
+        <cf-icon icon="fas fa-bolt" size="26px" color="#38bdf8" align="left" pt="0" pb="0"></cf-icon>
+        <cf-headline font-size="19px" weight="700" color="#f1f5f9" align="left" mt="16px">The weekly loop</cf-headline>
+        <cf-paragraph font-size="15px" color="#94a3b8" align="left" leading="relaxed" mt="12px">A 45-minute cadence that keeps performance from drifting back.</cf-paragraph>
+      </cf-col>
+    </cf-row>
+  </cf-section>
+
+  <cf-section element-id="guarantee" bg="#0b1220" pt="64px" pb="64px">
+    <cf-row width="820px">
+      <cf-col span="12" bg="#020617" rounded="2xl" px="40px" pt="36px" pb="38px" align="center">
+        <cf-icon icon="fas fa-shield" size="38px" color="#facc15" align="center" pt="0" pb="0"></cf-icon>
+        <cf-headline font-size="26px" weight="800" color="#ffffff" align="center" mt="16px">Watch it. If it wastes your time, tell us.</cf-headline>
+        <cf-paragraph font-size="16px" color="#94a3b8" align="center" leading="relaxed" mt="12px">We will send you the summary doc anyway. That is the whole guarantee.</cf-paragraph>
+      </cf-col>
+    </cf-row>
+  </cf-section>
+
+  <cf-section element-id="cta2" gradient="linear-gradient(105deg,#0369a1 0%,#0ea5e9 48%,#38bdf8 100%)" pt="0px" pb="0px">
+    <cf-row width="960px" pt="80px" pb="80px">
+      <cf-col span="12" align="center">
+        <cf-headline font-size="42px" weight="800" color="#04203a" align="center" leading="tight" mt="0">Start with the 12-minute version</cf-headline>
+        <cf-paragraph font-size="17px" color="#04203a" align="center" mt="16px">Then decide if the rest is worth your quarter.</cf-paragraph>
+        <cf-button href="#claim" bg="#04203a" color="#ffffff" subtext-color="rgba(255,255,255,0.75)" size="18px" weight="700" px="44px" py="20px" rounded="full" shadow="xl" align="center" mt="32px">Watch The Training</cf-button>
+      </cf-col>
+    </cf-row>
+  </cf-section>
+
+  <cf-section bg="#020617" pt="32px" pb="40px">
     <cf-row width="1170px">
       <cf-col span="12" align="center">
-        <cf-paragraph font-size="14px" align="center" mt="0">© 2026 Company Name. All rights reserved.</cf-paragraph>
+        <cf-paragraph font-size="13px" color="#475569" align="center" mt="0">© 2026 Operator Labs. Results vary and are not guaranteed.</cf-paragraph>
       </cf-col>
     </cf-row>
   </cf-section>
-
-  <cf-popup width="500px" overlay="rgba(0,0,0,0.8)" rounded="xl" shadow="2xl">
-    <cf-section bg="#ffffff" color="#334155" pt="40px" pb="40px">
-      <cf-row>
-        <cf-col span="12" align="center" px="30px">
-          <cf-icon icon="fas fa-gift" size="48px" color="#3b82f6" pt="0" pb="0" mt="0"></cf-icon>
-          <cf-headline font-size="32px" align="center" mt="16px">Join the Waitlist</cf-headline>
-          <cf-input type="email" placeholder="Email Address" mt="20px" required="true"></cf-input>
-          <cf-button action="submit" bg="#3b82f6" color="#ffffff" full-width="true" mt="15px" shadow="md" rounded="lg">Sign Up Now</cf-button>
-        </cf-col>
-      </cf-row>
-    </cf-section>
-  </cf-popup>
 </cf-page>
 </body>
 </html>
 ```
+
+**What makes this work, and what to carry into every page:**
+- One accent (`#38bdf8`) and one CTA colour (`#facc15`), each used consistently and nowhere else
+- Hero headline at 56px with a 12px uppercase tracked eyebrow above it
+- Button subtext explicitly darkened for the light button — the default would be invisible
+- Section padding alternates: 80 / 0 / 32 / 32 / 96 / 64 / 80 / 32 — never uniform
+- Full-bleed gradient CTA using `pt="0"` with padding on the inner row
+- A real CSS block: glow, shadow, hover lifts, hairline rules, accent borders, scroll-reveal
+- The mobile block is present and covers type, padding, horizontal padding, and button width
 </master_example>
