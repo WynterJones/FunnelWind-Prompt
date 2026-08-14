@@ -975,6 +975,87 @@ Apply to: cf-row, cf-headline, cf-subheadline, cf-paragraph, cf-icon, cf-button,
 - Keep durations 600-1000ms
 </animations>
 
+<button_design>
+## Buttons — the CTA is the page's job
+
+In ClickFunnels the button IS the conversion mechanism. It should be the single most visually assertive element on the page. Style it deliberately.
+
+### ClickFunnels button anatomy — target these selectors
+A `cf-button` renders as:
+```html
+<a class="elButton">                          <!-- inline-flex -->
+  <span class="elButtonMain">                 <!-- display:block -->
+    <i class="elButtonSpinner elButtonText">  <!-- hidden spinner -->
+    <span class="elButtonMainText elButtonText">LABEL</span>
+  </span>
+  <span class="elButtonSub">SUBTEXT</span>
+</a>
+```
+
+**Critical:** the label carries its OWN colour on `.elButtonMainText`. Setting `color` on the anchor alone does **not** recolour the label — a very common way to end up with an invisible button.
+
+```css
+/* Recolour a button properly */
+#cta a,#cta a .elButtonMainText{color:#04203a !important}
+```
+
+Also: `.elButtonMain` is `display:block`, so an `::after` on the anchor drops to its own line. Attach decorations to `.elButtonMainText` instead.
+
+### Verified button recipes
+
+**Gradient button** — `cf-button` has no `gradient` attribute, but CSS delivers it:
+```css
+#cta a{background:linear-gradient(180deg,#53a9fd 0%,#145a9d 100%) !important;border:none !important;
+  transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
+#cta a:hover{background:linear-gradient(180deg,#6cb8ff 0%,#1a6cb8 100%) !important;transform:translateY(-2px)}
+```
+
+**Pulsing glow** — for the single primary CTA only:
+```css
+@keyframes ctaPulse{0%,100%{box-shadow:0 0 0 0 rgba(22,163,74,.55)}50%{box-shadow:0 0 0 18px rgba(22,163,74,0)}}
+#cta a{animation:ctaPulse 2.4s ease-out infinite}
+```
+
+**Shine sweep:**
+```css
+#cta a{position:relative;overflow:hidden}
+#cta a::after{content:'';position:absolute;top:0;left:-60%;width:40%;height:100%;
+  background:linear-gradient(120deg,transparent,rgba(255,255,255,.55),transparent);
+  transform:skewX(-20deg);animation:shine 3s ease-in-out infinite}
+@keyframes shine{0%{left:-60%}55%{left:130%}100%{left:130%}}
+```
+
+**Ghost / secondary button** — note the label selector:
+```css
+#alt a{background:transparent !important;border:2px solid #38bdf8 !important}
+#alt a,#alt a .elButtonMainText{color:#38bdf8 !important}
+#alt a:hover{background:#38bdf8 !important}
+#alt a:hover .elButtonMainText{color:#04203a !important}
+```
+
+**Sliding arrow** — attach to the label, not the anchor:
+```css
+#cta a .elButtonMainText::after{content:'\2192';display:inline-block;margin-left:10px;transition:transform .2s ease}
+#cta a:hover .elButtonMainText::after{transform:translateX(5px)}
+```
+
+**Lift on hover** (use on every button at minimum):
+```css
+#cta a{transition:transform .18s ease,box-shadow .18s ease}
+#cta a:hover{transform:translateY(-3px);box-shadow:0 20px 44px rgba(2,6,23,.35)}
+```
+
+### Button rules
+1. **One CTA colour per page**, used on every primary button and on nothing else.
+2. **Primary vs ghost hierarchy.** Never two filled buttons of equal weight side by side — make the secondary a ghost.
+3. **Size it like it matters:** `size="18px"` to `20px`, `weight="700"` or `800`, `px="44px"` to `52px`, `py="20px"` to `22px`.
+4. **Width 300–540px on desktop, never full-bleed.** Full width on mobile only: `#cta a{display:block !important}` inside the media block.
+5. **Always add reassurance microcopy** via `subtext` — "Instant access • No card required". Set `subtext-color` explicitly; the default is white at 80% and disappears on light buttons.
+6. **Repeat the identical button** 3–4 times down a long page — same label, same styling, same microcopy.
+7. **Reserve motion for the primary CTA.** A pulsing glow on three different buttons reads as noise.
+8. Guard motion: `@media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}`
+</button_design>
+
 <css_recipes>
 ## Verified CSS recipes
 
