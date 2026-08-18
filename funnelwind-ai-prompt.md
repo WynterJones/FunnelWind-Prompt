@@ -655,7 +655,7 @@ overlay="radial-gradient(circle at center, transparent 0%, rgba(0, 0, 0, 0.7) 10
 **Unique Attributes:**
 - `direction` - `row` (default), `col`, `row-reverse`, `col-reverse`
 - `justify` - `start` (default), `center`, `end`, `between`, `around`, `evenly`
-- `items` - `start`, `center` (default), `end`, `stretch`, `baseline`
+- `items` - `start` (default), `center`, `end`, `stretch`, `baseline`
 - `wrap` - Enable wrapping: `true`
 - `width`, `height` - Container dimensions
 - `p` - Padding all sides
